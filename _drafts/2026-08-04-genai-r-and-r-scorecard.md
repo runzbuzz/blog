@@ -2,7 +2,7 @@
 layout: post
 title: "GenAI R&R Scoreboard"
 categories: [GenAI, AI]
-category: AI for Managers
+category: AI for Managers2
 description: "Given a Generative AI project, how to evaluate it it a way that can be easily communicated with managers and business owners without going into the AI Jargon? that is what the GenAI R&R scoreboard is all about."
 author: aalobaid
 length: 10
@@ -417,6 +417,22 @@ Rankings:
 
 
 ### 4.B. Data Provenance
+
+
+
+It is not only important for accuracy, but also for interability of  
+
+
+
+
+(https://doi.org/10.1145/3503488)
+
+
+
+
+
+
+
 We following the work of [Buneman et. al. about Data Provenance](https://doi.org/10.1007/3-540-44503-X_20). It mainly addresses two questions: Why and Where.
 Why the data X is showing (data transformation) and where is it coming from (original source). Here are the following dimensions to consider in the Data Provenance:
 - Data Processing is Documented. Define/document/Specify the data transformation used for the data (e.g., USD to KWD). 
@@ -440,6 +456,7 @@ Typically the AI products rely on some kind of data, often proprietry. They are 
 Accenture found out in their analysis that [only 7% their data ready to scale their AI](https://www.accenture.com/us-en/insights/ai-data/ai-ready-data). 
  
 
+<!--
 Rank:
 
 - 5: Ready to use. Is the needed data exists in the currect form
@@ -447,7 +464,7 @@ Rank:
 - 3: Needs integration. The data is available but scattered so it needs to be integrated
 - 2: Needs collection. The data must be collected
 - 1: Needs identification. The scope/details of the data needs to be defined
-
+-->
 
 
 
