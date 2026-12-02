@@ -6,7 +6,7 @@ category: AI Experiments
 description: "What is the best combination of pooling and activation functions for image classification of handwritten digits and numbers? We answer this by testing average vs. max pooling with many activation functions and comparing the performance of each combination. We use LeNet-5 as the base convolutional neural network and modify it. We used the Adam optimizer and SoftMax for the last layer, hence the name Soft LeNet-5."
 author: aalobaid
 length: 7
-cover: genai-for-managers/genai_for_managers_cover.png
+cover: cnn-pooling-activation-lenet-5/cnn-pooling-activation-image-classification-cover.png
 toc: true
 ---
 
