@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Pooling and Activation Functions Comparison for Image Classification in LeNet5 like CNNs"
-categories: [GenAI, AI]
+title: "Pooling and Activation Functions Comparison in Soft LeNet-5 for Image Classification"
+categories: [AI, Deep Learning]
 category: AI Experiments
-description: "We are comparing "
+description: "What is the best combination of pooling and activation functions for image classification of handwritten digits and numbers? We answer this by testing average vs. max pooling with many activation functions and comparing the performance of each combination. We use LeNet-5 as the base convolutional neural network and modify it. We used the Adam optimizer and SoftMax for the last layer, hence the name Soft LeNet-5."
 author: aalobaid
-length: 10
+length: 7
 cover: genai-for-managers/genai_for_managers_cover.png
 toc: true
 ---
@@ -52,225 +52,208 @@ title: "Pooling and Activation Functions Comparison for Image Classification in 
 
 </style>
 
-
-In the previous 
-
-
-Applying LeNet-5 comparing different pooling and activation functions:
-
-- Pooling: Max pooling vs Avg pooling
-- Activation functions: ReLu vs Software vs
-
-
-What is better? average pooling or max pooling?
-
-Which activation function should I use? many would probably avoid sigmoid or just use ReLU along with max pooling. 
-
-Here is exactly what we experiment in this work, we compare max pooling and average pooling with different activation functions
-and report the best combination. 
-
-To narrow the scope of our work, we focus on the domain of image classification, focusing on a well known architecure, LeNet-5. However, we updated it following the work of Andres NG, mainly following his simplification in his CNN course. 
-
-Since out main focus is comparing pooling and activation functions rather than reproducing LeNet-5, we took the liberatly of taking many decisions like using adam optimization, simplifying the implementation, using 10% for the validation, and use softmax for the last layer instead of Euclidean Radial Basis Function (RBF), which is used in the original LeNet5. 
+<script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" defer></script>
 
 
 
 
+Soft LeNet-5 is what we called the CNN architecture we used in this work, which is based on the [original LeNet architecture idea by LeCun et al. (1988)](https://doi.org/10.1109/5.726791)  using simplification of [Andrew Ng](https://www.andrewng.org/) that he presented in his [CNN course](https://www.coursera.org/learn/convolutional-neural-networks/), [adam optimization](https://doi.org/10.48550/arXiv.1412.6980), and softmax for the last layer, hence the prefix "Soft".
 
 
 
+Here are two main questions that we would like to answer in this work: 
+1. Which yields better performance? average pooling or maximum pooling on Soft LeNet-5? 
+2. Which activation function achieves the best performance on Soft LeNet-5?
 
 
 
+## Soft LeNet-5 Architecture
+
+Building on top of LeNet-5[^2], we used the same naming for the layers, C for convolution layers, F for fully connected layers, and S for subsampling, but we used the term pooling in the graph as well. We used a similar style when drawing the CNN.  
 
 
-Max pooling was introduced to achieve shift-invariance in speech recognition[^1].
-and this is [^1]. LKDLWE[^1] and XQY[^1]. Then the ABC[^2].
+
+![Soft LeNet-5 Architecture]({{"/assets/forposts/cnn-pooling-activation-lenet-5/Soft LeNet-5.svg" | relative_url }})
+
+
+<p id="soft-lenet-5-architecture" style="font-style:italic; color:#666; text-align:center; margin-bottom:6px;">
+Soft LeNet-5 Architecture
+</p>
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-This implementation is using the [original LeNet architecture idea by LeCun et al. (1988)](https://doi.org/10.1109/5.726791) and relied on the simplification of [Andrew Ng](https://www.andrewng.org/) that he presented in his [CNN course](https://www.coursera.org/learn/convolutional-neural-networks/). 
-
-
-
-We use 28x28, which is smaller than the original paper, as this is the dataset provided by TF in mnist.load_data method.
 
 
 
 ## Pooling Methods
 
-Pooling was used before the term itself, it was sometimes called downsampling. It used to extract features while reducing the size of the matrix. Average pooling and maximum poolings are among the most common pooling methods used. 
+The term *pooling*, which is sometimes also called downsampling or subsampling,  is used to extract features and reduce the size of the input matrix. Average pooling and maximum pooling are among the most common pooling techniques used in Convolutional Neural Networks. 
  
 
-<!--
-
-Pooling is used primarly to reduce the size of the layers, while keeping some of the information, a downsampling method. Average pooling and maximum pooling are the among the most common pooling/downsampling techniques.
-
-The most common pooling techniques are the average pooling and the maximum pooling. 
--->
 
 ### Average Pooling
 
-Average pooling was used by the famous [LeNet-5 article](https://doi.org/10.1109/5.726791). The filter performs a pair-wise multiplication (first element of the filter is multiplied by the first element on the window of the input matrix) and the average of the resultant matrix is used as the output. This is repeated for each window, which would result in a smaller matrix.
+Average pooling was used by the famous [LeNet-5 CNN](https://doi.org/10.1109/5.726791). The filter performs pairwise multiplication (the first element of the filter is multiplied by the first element in the input window), and then the average of the numbers in the resultant matrix is computed as the output.  This is repeated for each window, resulting in a smaller matrix.
 
-
-
-> To add an image explaining the avg pooling
 
 
 ### Max Pooling
-It recieved more attraction later as it seemed to outputform average pooling (see [Scherer et al. (2010)](https://doi.org/10.1007/978-3-642-15825-4_10)). Similar to the average pooling, pair-wise multiplication between the window of the input matrix and the filter is performed, and then the maximum value of the matrix is selected as the output (see [Ranzato et al. (2007)](https://doi.org/10.1109/CVPR.2007.383157)).
+
+It gained more attention later as it seemed to outperform average pooling (see [Scherer et al. (2010)](https://doi.org/10.1007/978-3-642-15825-4_10)). Similar to average pooling, pairwise multiplication is performed between the window of the input matrix and the filter, and the maximum value in the matrix is selected as the output (see [Ranzato et al. (2007)](https://doi.org/10.1109/CVPR.2007.383157)). This is repeated for each window.
 
 
-> To add an image explaining the max pooling
 
 
 ## Activation Functions
 
-For the hidden layers, Sigmoid was the go to activation function, and Tanh, followed by ReLu. Then, many improvements, and proposal for activation functions was introduced. Here we introduce many of the common activation functions used for the hidden layers. This isn't quite accurate, but the consenses.
+Hidden layers use activation functions to learn non-linear complex patterns. 
 
- 
+The most famous activation function was sigmoid, then Tanh, and later ReLU, which was widely adopted by the community. Several activation functions were introduced after that. 
 
-Important features to have in activation functions:
-- Smoothness: 
-- Non-linearity: to learn complex patters (more than linear ones). 
-- Differentiability: see how back propagation works.
-- Boundedness: .
+Here we briefly talk about each of these activation functions:
+
+- Logistic
+- Tanh
+- ReLU
+- Leaky ReLU
+- ELU
+- GELU
+- Swish
 
 
 
 ### Sigmoid
-It was historically the go to activation function for being non-linear (to learn complex patterns beyound the linear ones), smooth, and differentiable (fo)
 
+Two of the most common sigmoid functions are the logistic sigmoid and Tanh.  The logistic function was historically the go-to activation function[^10] for networks. 
 
+$$ f(x) = \frac{1}{1+e^{-x}}$$
 
-### Tanh
-This function, hyperbolic tangent, was used as a better alternative to Sigmoid. 
+Later, it was replaced by hyperbolic tangent, Tanh, which achieved faster convergence and superior accuracy [^7][^8]. 
 
+$$f(x) = \frac{e^{x} - e^{-x}}{e^{x} + e^{-x}}$$
 
 
 ### ReLU
 
-When ReLU came, it was the hot thing after Tanh, for the significant improvement. But in reality, it exited way long before that. 
+When ReLU came[^3][^7], it was the hot thing after Tanh, for the significant improvement, despite being used way before that[^4]. Today, many consider it the go-to activation function in CNN hidden layers[^11], despite advances that offer more accurate activation functions (e.g., ELU, GELU, and Leaky ReLU). ReLU, which stands for Rectified Linear Unit, addresses the vanishing gradient problem in Tanh when higher layers are saturated[^5]. This can cause slower convergence and may lead to a local minimum [^5]. 
 
-The Japanese scientist, Kunihiko Fukushima used it in 1969, in his paper [Visual Feature Extraction by a Multilayered Network of Analog Threshold Elements](https://doi.org/10.1109/TSSC.1969.300225). But it was popularized as the go to activation function +40 years after that, [in 2010 by Nair & Hinton](https://dl.acm.org/doi/10.5555/3104322.3104425).
-
-
-
+$$ f(x) = \begin{cases} 
+x & \text{if } x > 0 \\ 
+0 & \text{if } x \le 0 
+\end{cases}
+$$
 
 ### Leaky ReLU
 
-It was an update on the ReLu to solve the problem of dead neurons. Published in 2013 by [Mass et al.](https://www.awnihannun.com/papers/relu_hybrid_icml2013_final.pdf)
+It was an update on ReLU published in 2013 by [Mass et al.](https://www.awnihannun.com/papers/relu_hybrid_icml2013_final.pdf) to address the problem of dead neurons in exchange for giving up the hard-zero sparsity in ReLU[^5], which can help the training if the gradient still propagates along some paths[^7].
 
-f(x) = x if x>0, alpha x otherwise. 
-
-
+$$f(x) = \begin{cases} 
+x & \text{if } x > 0 \\ 
+\alpha x & \text{if } x \le 0 
+\end{cases}$$
 
 ### ELU
 
-Exponential Linear Unit (ELU)
+Exponential Linear Unit (ELU) was introduced by
+[Clevert et al. in 2015](https://doi.org/10.48550/arXiv.1511.07289) to speed up learning in deep neural networks[^6][^1] as it pushes the mean of the activations to zero. It was reported to outperform ReLU and Leaky ReLU, and yielded higher accuracy[^6]. 
 
-f(x) = alpha (e ^x - 1)
-
+$$f(x) = \begin{cases} x & \text{if } x > 0 \\ \alpha (e^x - 1) & \text{if } x \le 0 \end{cases}$$
 
 
 ### GELU
 
-
-f(x) = x * CDF(x)
-
-
-CDF is the commulative normal distribution. Here the CDF of the normal distribution.
+It stands for Gaussian Error Linear Unit, which was proposed by [Hendrycks & Gimpel (2016)](https://doi.org/10.48550/arXiv.1606.08415). The idea is to use the CDF (Cumulative Distribution Function) of the normal distribution $$\mathcal{N}(0, 1)$$, which we denote as $$\Phi(x)$$. They also advised using an optimizer with momentum. We used the [Adam optimizer](https://doi.org/10.48550/arXiv.1412.6980), which satisfies this. Hendrycks & Gimpel in 2016 reported that GELU outperformed ReLU and ELU in several AI tasks[^1]
 
 
+$$f(x) = x \, \Phi(x)$$
 
 
 
 ### Swish
 
-Swish is already known as SiLU
 
-f(x) = x / (1+ e^-x)
+Swish is intended to replace ReLU, especially on deep networks[^11]. It is sometimes called Swish-1[^11] or SiLU[^12] when $$\beta = 1$$. Swish achieved performance similar to or better than ReLU (see [Ramachandran et al. 2017](https://proceedings.neurips.cc/paper_files/paper/2017/file/5d44ee6f2c3f71b73125876103c8f6c4-Paper.pdf)). Other experiments show that GELU outperformed SiLU, and that SiLU outperformed both ELU and ReLU[^1].
+
+$$f(x) = x \, \sigma(\beta x) = \frac{x}{1 + e^{-x}}$$
 
 
-
-
-## Related Work 
-
-Mass et al. 2013 found that Leaky ReLU slightly outperformed ReLU in some cases, but significantly outperformed Tan. 
 
 
 
 ## Experiment Setup
 
-We used the TensorFlow with [Adam](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/Adam) optimization and [Categorical Cross Entropy](https://www.tensorflow.org/api_docs/python/tf/keras/losses/sparse_categorical_crossentropy?version=stable) for the loss.
+We compare different pooling and activation functions on Soft LeNet-5.  We used the [TensorFlow](https://www.tensorflow.org/) with [Adam](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/Adam) optimization and [Categorical Cross Entropy](https://www.tensorflow.org/api_docs/python/tf/keras/losses/sparse_categorical_crossentropy?version=stable) for the loss.  The source code of the [Soft LeNet-5 Experiment](https://github.com/runzbuzz/labs/tree/main/cnn-pooling-vs-activation) is publicly available on GitHub: [https://github.com/runzbuzz/labs/tree/main/cnn-pooling-vs-activation](https://github.com/runzbuzz/labs/tree/main/cnn-pooling-vs-activation).
 
 
-
-The MNIST dataset from TensorFlow was used, with the default training and testing set. For the validation, 0.1 was used (validation_split=0.1 is used for the fit function).
 
 ## Datasets
-We used the following datasets directly from TensorFlow
-- [MNIST](https://www.tensorflow.org/datasets/catalog/mnist): The is the famous dataset, the modified NIST
-- [KMNIST](https://www.tensorflow.org/datasets/catalog/kmnist):
-- [Fashion MNIST](https://www.tensorflow.org/datasets/catalog/fashion_mnist): 
-- [EMNIST](https://www.tensorflow.org/datasets/catalog/emnist):
-
-
-
-
-The source code of the [Pooling vs Activation Experiment in CNN](https://github.com/runzbuzz/labs/tree/main/cnn-pooling-vs-activation) is publicly available on GitHub.
+We used the following datasets directly from [TensorFlow Datasets](https://www.tensorflow.org/datasets):
+- [MNIST](https://www.tensorflow.org/datasets/catalog/mnist): The is the famous dataset about hand written digits, the modified NIST.
+- [KMNIST](https://www.tensorflow.org/datasets/catalog/kmnist):  The Kuzushiji-MNIST is a Japanese dataset from [Kuzushiji](https://codh.rois.ac.jp/char-shape/). 
+- [Fashion MNIST](https://www.tensorflow.org/datasets/catalog/fashion_mnist): This dataset include images from Zalando's clothes.
+- [EMNIST](https://www.tensorflow.org/datasets/catalog/emnist): EMNIST is short for Extended MNIST, which includes hand written letters and digits[^13].
 
 
 
 ## Results and Discussion
 
+### Testing Performance 
 
-### Average Pooling vs Max Pooling
-Consistantly in our experiments, the max pooling outperformed the average pooling, except some epochs:
-- Tanh: epochs 7&8.
-- ReLu: epochs 8&9.
-- GELU: epoch 3.
+#### Pooling
+For the logistic sigmoid, max pooling outperformed average pooling across all datasets, and the difference was significant (which also agrees with Hendrycks & Gimpel[^1]).
 
-
-### Activation Functions
+For the remaining activation functions, max pooling slightly outperformed average pooling across all datasets. 
+The exception is GELU on MNIST, where average pooling outperformed max pooling.
 
 
-####  For the average pooling case
-GELU took the lead from the first epoch and then Swish caught up after a few epochs, leading to an almost identical performance at the 10th epoch. The rest scored slightly lower (< 0.3%), except for the sigmoid, which was lower by (0.7%) to the 2nd lowest. But that is pretty small. However, the sigmoid on the first epochs was significantly lower (~8% at the first epoch).  
+
+#### Activation Functions
+The logistic sigmoid consistently scored the lowest across all datasets, followed by Tanh. An exception occurs on the fashionMNIST dataset, where Tanh achieved the highest accuracy with max pooling.  
+
+ReLU and Leaky ReLU outperformed sigmoid functions (Tanh and Logistic) on most datasets, as also observed by Maas et al. (2013)[^5]. 
 
 
-#### For the max pooling case
-Sigmoid stands out to score lower (~6% at the first epoch) and then significantly improved after that. The rest of the activation functions performance is pretty close after a few epochs, with the Swish leading, followed by the GELU (0.1 lower), with the Tanh having the 2nd lowest (0.2% from the one on top).
+We report the best-performing activation function on each dataset below:
+
+
+| Dataset      | Average Pooling | Maximum Pooling |
+| ------------ | --------------- | --------------- |
+| MNIST        | GELU            | ReLU            |
+| FashionMNIST | Leaky ReLU      | Tanh            |
+| KMNIST       | GELU            | Swish           |
+| EMNIST       | Swish           | Swish           |
+
+
+
+### Validation Performance and Convergence
+
+We observed no significant differences, except that the logistic sigmoid was by far the slowest to converge and had the lowest performance[^8]. 
+
+
+
+
+
 
 
 
 
 
 ## Limitation
-This experiment compares different pooling and activation functions for the hidden layers, on one CNN architecure, a modified version of LeNet-5. It is tested on identifying handwritten digits. 
+This experiment compares different pooling and activation functions for the hidden layers on Soft LeNet-5. Therefore, these findings may not translate to other CNN architectures or applications, especially since LeNet-5 isn't very deep and some activation functions shine in deeper models [^6]. We also used the [Adam optimizer](https://www.tensorflow.org/api_docs/python/tf/keras/optimizers/Adam), so different results might be obtained with other optimizers. For the experiments, we used three seeds, so we ran 3 runs for each pair of settings (pooling and activation function). Adding more runs would provide more reliable results and would likely increase the range gap of the different test results.
 
-We also used adam optimizer, so different settings and optimization might yield different results. 
 
 
 ## Conclusion
 
-We found that Max pooling consistently outperformed the Avg pooling consistently on the recognition on hand written digits MNIST dataset. 
 
-It is not a surprise that ReLu outperformed the classical/older activation functions like Sigmoid and Tanh, and yielded good results even in the first epochs (faster conversion?)
+We found that max pooling is superior to average pooling in most of the cases we tested. For the activation function, the logistic sigmoid resulted in the lowest performance and slowest convergence. Besides that, there isn't a significant difference in performance among the different activation functions. Even though Swish had the most wins (scoring highest in 3 out of the 8 settings), another function was often pretty close.  This isn't surprising, as many activation functions were developed to address issues in deeper convolutional neural networks. It would also be interesting to compare different CNN architectures to see whether a set of activation functions outperforms others, and whether the choice of pooling technique makes a difference in larger CNNs. 
+
+
+
+
+
 
 
 <!-- MNIST -->
@@ -348,16 +331,32 @@ It is not a surprise that ReLu outperformed the classical/older activation funct
 
 
 
-
 ## References
 
-[^1]: Yamaguchi, K., et al. (1990). A neural network for speaker-independent isolated word recognition. ICSLP 90.
+[^1]: Hendrycks, Dan, and Kevin Gimpel. "Gaussian error linear units (gelus)." _arXiv preprint arXiv:1606.08415_ (2016).
 
-[^2]: ABC
+[^2]: LeCun, Yann, et al. "Gradient-based learning applied to document recognition." _Proceedings of the IEEE_ 86.11 (1998): 2278-2324.
 
+[^3]: Nair, Vinod, and Geoffrey E. Hinton. "Rectified linear units improve restricted boltzmann machines." _Proceedings of the 27th international conference on machine learning (ICML-10)_. 2010.
 
+[^4]: Fukushima, Kunihiko. "Visual feature extraction by a multilayered network of analog threshold elements." _IEEE Transactions on Systems Science and Cybernetics_ 5.4 (1969): 322-333.
 
+[^5]: Maas, Andrew L., Awni Y. Hannun, and Andrew Y. Ng. "Rectifier nonlinearities improve neural network acoustic models." _Proc. icml_. Vol. 30. No. 1. 2013.
 
+[^6]: Clevert, Djork-Arné, Thomas Unterthiner, and Sepp Hochreiter. "Fast and accurate deep network learning by exponential linear units (elus)." _arXiv preprint arXiv:1511.07289_ (2015).
+
+[^7]: Glorot, Xavier, Antoine Bordes, and Yoshua Bengio. "Deep sparse rectifier neural networks." _Proceedings of the fourteenth international conference on artificial intelligence and statistics_. JMLR Workshop and Conference Proceedings, 2011.
+
+[^8]: LeCun, Yann, et al. "Efficient backprop." _Neural networks: Tricks of the trade_. Berlin, Heidelberg: Springer Berlin Heidelberg, 2002. 9-50.
+
+[^9]: Kingma, Diederik P., and Jimmy Ba. "Adam: A method for stochastic optimization." _arXiv preprint arXiv:1412.6980_ (2014).
+
+[^10]: Rumelhart, David E., Geoffrey E. Hinton, and Ronald J. Williams. "Learning representations by back-propagating errors." _nature_ 323.6088 (1986): 533-536.
+
+[^11]: Ramachandran, Prajit, Barret Zoph, and Quoc V. Le. "Searching for activation functions." _arXiv preprint arXiv:1710.05941_ (2017).
+[^12]: Elfwing, Stefan, Eiji Uchibe, and Kenji Doya. "Sigmoid-weighted linear units for neural network function approximation in reinforcement learning." _Neural networks_ 107 (2018): 3-11.
+
+[^13]: Cohen, Gregory, et al. "EMNIST: Extending MNIST to handwritten letters." _2017 international joint conference on neural networks (IJCNN)_. IEEE, 2017.
 
 
 
@@ -842,7 +841,7 @@ const mnistValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.8517777721087137,
                 0.9111111362775167,
@@ -924,7 +923,7 @@ const mnistValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.8875555594762167,
                 0.9440000057220459,
@@ -1434,7 +1433,7 @@ const mnistValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.5672600070635477,
                 0.3096115092436473,
@@ -1516,7 +1515,7 @@ const mnistValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.4656789004802704,
                 0.20302883287270865,
@@ -1609,14 +1608,14 @@ const mnistTestResults = {
         "Average Pooling + GELU",
         "Average Pooling + Leaky ReLU",
         "Average Pooling + ReLU",
-        "Average Pooling + Sigmoid",
+        "Average Pooling + Logistic",
         "Average Pooling + Swish",
         "Average Pooling + Tanh",
         "Max Pooling + ELU",
         "Max Pooling + GELU",
         "Max Pooling + Leaky ReLU",
         "Max Pooling + ReLU",
-        "Max Pooling + Sigmoid",
+        "Max Pooling + Logistic",
         "Max Pooling + Swish",
         "Max Pooling + Tanh"
     ],
@@ -1705,7 +1704,7 @@ fashionValAccuracyResults = {
     ],
     "datasets": [
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.6612777908643087,
                 0.7398333549499512,
@@ -1746,7 +1745,7 @@ fashionValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.6574999888737997,
                 0.7205555637677511,
@@ -2298,7 +2297,7 @@ const fashionValLossResults = {
     ],
     "datasets": [
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.9108455379803976,
                 0.685562789440155,
@@ -2339,7 +2338,7 @@ const fashionValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.9252581000328064,
                 0.7376193801561991,
@@ -2885,14 +2884,14 @@ const fashionTestResults = {
         "Average Pooling + GELU",
         "Average Pooling + Leaky ReLU",
         "Average Pooling + ReLU",
-        "Average Pooling + Sigmoid",
+        "Average Pooling + Logistic",
         "Average Pooling + Swish",
         "Average Pooling + Tanh",
         "Max Pooling + ELU",
         "Max Pooling + GELU",
         "Max Pooling + Leaky ReLU",
         "Max Pooling + ReLU",
-        "Max Pooling + Sigmoid",
+        "Max Pooling + Logistic",
         "Max Pooling + Swish",
         "Max Pooling + Tanh"
     ],
@@ -3378,7 +3377,7 @@ const kmnistValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.708388884862264,
                 0.8240555723508199,
@@ -3460,7 +3459,7 @@ const kmnistValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.7029444376627604,
                 0.8078333338101705,
@@ -3969,7 +3968,7 @@ const kmnistValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.9822598695755005,
                 0.5930772622426351,
@@ -4051,7 +4050,7 @@ const kmnistValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.9897043108940125,
                 0.6384400129318237,
@@ -4142,14 +4141,14 @@ const kmnistTestResults = {
         "Average Pooling + GELU",
         "Average Pooling + Leaky ReLU",
         "Average Pooling + ReLU",
-        "Average Pooling + Sigmoid",
+        "Average Pooling + Logistic",
         "Average Pooling + Swish",
         "Average Pooling + Tanh",
         "Max Pooling + ELU",
         "Max Pooling + GELU",
         "Max Pooling + Leaky ReLU",
         "Max Pooling + ReLU",
-        "Max Pooling + Sigmoid",
+        "Max Pooling + Logistic",
         "Max Pooling + Swish",
         "Max Pooling + Tanh"
     ],
@@ -4676,7 +4675,7 @@ const emnistValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 0.5594267050425211,
                 0.7171690265337626,
@@ -4758,7 +4757,7 @@ const emnistValAccuracyResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 0.49893616636594135,
                 0.6679077943166097,
@@ -5269,7 +5268,7 @@ const emnistValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Max Pooling + Sigmoid",
+            "label": "Max Pooling + Logistic",
             "data": [
                 1.6563671429951985,
                 0.9556219379107157,
@@ -5351,7 +5350,7 @@ const emnistValLossResults = {
             "tension": 0.2
         },
         {
-            "label": "Average Pooling + Sigmoid",
+            "label": "Average Pooling + Logistic",
             "data": [
                 1.8634367783864338,
                 1.1530152956644695,
@@ -5401,14 +5400,14 @@ const emnistTestResults = {
         "Average Pooling + GELU",
         "Average Pooling + Leaky ReLU",
         "Average Pooling + ReLU",
-        "Average Pooling + Sigmoid",
+        "Average Pooling + Logistic",
         "Average Pooling + Swish",
         "Average Pooling + Tanh",
         "Max Pooling + ELU",
         "Max Pooling + GELU",
         "Max Pooling + Leaky ReLU",
         "Max Pooling + ReLU",
-        "Max Pooling + Sigmoid",
+        "Max Pooling + Logistic",
         "Max Pooling + Swish",
         "Max Pooling + Tanh"
     ],
