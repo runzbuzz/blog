@@ -433,9 +433,7 @@ This is where data governance and provenance come into play.
 
 ### Data Governance
 
-The data governance term has been widely misused (http://dx.doi.org/10.1016/B978-0-12-415829-0.00002-2)
-
-Data Governance is about rules and policies. For example, all sensitive data should be encrypted; personal information (e.g., name, date of birth) should be fetched directly from government resources (e.g., Hawiti in Kuwait). This also includes legal policies (e.g., gender data should not be used when considering the loan).
+[The data governance term has been widely misused](http://dx.doi.org/10.1016/B978-0-12-415829-0.00002-2). Data Governance is about rules and policies. For example, all sensitive data should be encrypted; personal information (e.g., name, date of birth) should be fetched directly from government resources (e.g., Hawiti in Kuwait). This also includes legal policies (e.g., gender data should not be used when considering the loan).
 
 Let us say the company wanted to gift all mothers who are subscribed to package X on Mother's Day. The system has to decide where to pull the data from. Practically speaking, this data might exist in many sources inside the company, and not necessarily all of them are complete or up to date. So deciding the source randomly might cause some mothers to not get the gift due to missing data, or for mothers who already received the gift last month to receive the same gift again.
 
