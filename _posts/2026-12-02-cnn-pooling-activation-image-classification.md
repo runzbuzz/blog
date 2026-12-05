@@ -19,13 +19,32 @@ title: "Pooling and Activation Functions Comparison for Image Classification in 
 
 <style>
 
+
 .bar-canvas{
-    max-height: 17rem;	
-    
+    max-height: 17rem;
+}
+
+/*
+canvas{
+  height: 30rem;	
 }
 
 
-.chart-controls b/Users/aalobaid/Workspaces/Webspace/blog/_drafts/2026-11-16-cnn-pooling-activation-image-classification.mdutton {
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 30rem;
+}
+
+
+@media (max-width: 768px) {
+    .chart-container {
+        height: 1550px;
+    }
+}
+*/
+
+.chart-controls.button {
     color: white;
     background-color: #64748b;
     margin: 4px;
@@ -254,13 +273,13 @@ We found that max pooling is superior to average pooling in most of the cases we
 
 
 
-
-
 <!-- MNIST -->
+
 <div class="chart-container">
     <div class="chart-controls" id="mnistValaccuracyControls"></div>
     <canvas id="mnistValaccuracyChart"></canvas>
 </div>
+
 
 <div class="chart-container">
     <div class="chart-controls" id="mnistVallossControls"></div>
@@ -268,7 +287,7 @@ We found that max pooling is superior to average pooling in most of the cases we
 </div>
 
 <div class="chart-container " >
-    <canvas id="mnistTestChart" class="bar-canvas"></canvas>
+    <canvas id="mnistTestChart" class="bar-canvas" height="300px"></canvas>
 </div>
 
 
@@ -287,7 +306,7 @@ We found that max pooling is superior to average pooling in most of the cases we
 
 
 <div class="chart-container">
-    <canvas id="fashionMnistTestChart" class="bar-canvas"></canvas>
+    <canvas id="fashionMnistTestChart" class="bar-canvas" height="300px"></canvas>
 </div>
 
 
@@ -304,7 +323,7 @@ We found that max pooling is superior to average pooling in most of the cases we
 
 
 <div class="chart-container">
-    <canvas id="kMnistTestChart" class="bar-canvas"></canvas>
+    <canvas id="kMnistTestChart" class="bar-canvas" height="300px"></canvas>
 </div>
 
 
@@ -322,7 +341,7 @@ We found that max pooling is superior to average pooling in most of the cases we
 
 
 <div class="chart-container">
-    <canvas id="eMnistTestChart" class="bar-canvas"></canvas>
+    <canvas id="eMnistTestChart" class="bar-canvas" height="300px"></canvas>
 </div>
 
 
@@ -5580,6 +5599,9 @@ function createValidationChart(dataset, results, metric) {
                     text: `${metricTitle} on ${dataset}`
                 },
                 legend: {
+
+            		display: () => window.innerWidth > 768,
+
                     labels: {
                         filter: item => item.datasetIndex % 3 === 2
                     },
