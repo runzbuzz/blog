@@ -100,6 +100,7 @@ My journey has taken me from Kuwait to Spain, Germany, the Netherlands, and the 
 
   </div>
   
+  <!--
   
   <p>
   My academic and research experience spans several universities and
@@ -111,7 +112,7 @@ My journey has taken me from Kuwait to Spain, Germany, the Netherlands, and the 
   and <a href="https://www.uni-paderborn.de/">Universität Paderborn</a>.
 </p>
   
-  
+  -->
   
     <p>
     My academic background combines Artificial Intelligence and Statistics,
