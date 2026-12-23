@@ -1,6 +1,6 @@
 ---
 layout: default
-permalink: /join
+permalink: /join/
 title: Join Runzbuzz Newsletter
 ---
 
